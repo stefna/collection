@@ -38,8 +38,10 @@ jobs:
         with:
           coverage: "none"
           php-version: "${{ matrix.php-version }}"
-          extensions: "ds-1.8.0"
-          tools: "composer:v2"
+          tools: "composer:v2, pie"
+
+      - name: "Install stefna/ext-ds extension"
+        run: sudo -E env "PATH=$PATH" pie install --no-interaction stefna/ext-ds
 
       - name: "Checkout"
         uses: "actions/checkout@v7"
@@ -64,8 +66,10 @@ jobs:
         uses: "shivammathur/setup-php@v2"
         with:
           php-version: "8.4"
-          extensions: "ds-1.8.0"
-          tools: "composer:v2"
+          tools: "composer:v2, pie"
+
+      - name: "Install stefna/ext-ds extension"
+        run: sudo -E env "PATH=$PATH" pie install --no-interaction stefna/ext-ds
 
       - name: "Checkout code"
         uses: "actions/checkout@v4"
@@ -90,8 +94,10 @@ jobs:
         with:
           coverage: "none"
           php-version: "${{ matrix.php-version }}"
-          extensions: "ds-1.8.0"
-          tools: "composer:v2"
+          tools: "composer:v2, pie"
+
+      - name: "Install stefna/ext-ds extension"
+        run: sudo -E env "PATH=$PATH" pie install --no-interaction stefna/ext-ds
 
       - name: "Checkout"
         uses: "actions/checkout@v7"
