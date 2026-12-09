@@ -16,8 +16,7 @@
 		"ext-ds": "*"
 	},
 	"require-dev": {
-		"squizlabs/php_codesniffer": "^4.0",
-		"stefna/codestyle": "^2.0",
+		"stefna/codestyle": "^1.9 || ^2.0",
 		"phpstan/phpstan": "^2.4",
 		"bnf/phpstan-psr-container": "^1.1",
 		"phpunit/phpunit": "^10.5.67",
