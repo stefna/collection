@@ -22,10 +22,12 @@ jobs:
           - "8.2"
           - "8.3"
           - "8.4"
+          - "8.5"
+          - "8.6"
         experimental:
           - false
         include:
-          - php-version: "8.5"
+          - php-version: "8.7"
             composer-options: "--ignore-platform-reqs"
             experimental: true
             dependencies: "highest"
@@ -40,7 +42,7 @@ jobs:
           tools: "composer:v2"
 
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v7"
 
       - name: "Install lowest dependencies"
         if: ${{ matrix.dependencies == 'lowest' }}
@@ -92,7 +94,7 @@ jobs:
           tools: "composer:v2"
 
       - name: "Checkout"
-        uses: "actions/checkout@v4"
+        uses: "actions/checkout@v7"
 
       - name: "Install latest dependencies"
         run: "composer update ${{ env.COMPOSER_FLAGS }}"
