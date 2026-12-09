@@ -4,7 +4,6 @@ namespace Stefna\Collection\Tests;
 
 use PHPUnit\Framework\TestCase;
 use Stefna\Collection\AbstractListCollection;
-use Stefna\Collection\AbstractMapCollection;
 use Stefna\Collection\Exception\CollectionMismatchException;
 use Stefna\Collection\GenericListCollection;
 use Stefna\Collection\GenericMapCollection;
