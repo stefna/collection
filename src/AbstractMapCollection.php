@@ -31,7 +31,7 @@ abstract class AbstractMapCollection implements MapCollection
 		if (!isset($this->collectionType) && isset(static::$defaultCollectionType)) {
 			$this->collectionType = static::$defaultCollectionType;
 		}
-		$this->data = new Map(); // @phpstan-ignore assign.propertyType
+		$this->data = new Map();
 		// Invoke offsetSet() for each value added; in this way, sub-classes
 		// may provide additional logic about values added to the array object.
 		foreach ($data as $key => $value) {
@@ -106,6 +106,8 @@ abstract class AbstractMapCollection implements MapCollection
 	/**
 	 * @phpstan-assert-if-true T $this->first()
 	 * @phpstan-assert-if-true T $this->last()
+	 * @phpstan-assert-if-false null $this->first()
+	 * @phpstan-assert-if-false null $this->last()
 	 */
 	public function count(): int
 	{
@@ -114,7 +116,7 @@ abstract class AbstractMapCollection implements MapCollection
 
 	public function clear(): void
 	{
-		$this->data = new Map(); // @phpstan-ignore assign.propertyType
+		$this->data = new Map();
 	}
 
 	/**
@@ -141,6 +143,8 @@ abstract class AbstractMapCollection implements MapCollection
 	/**
 	 * @phpstan-assert-if-false T $this->first()
 	 * @phpstan-assert-if-false T $this->last()
+	 * @phpstan-assert-if-true null $this->first()
+	 * @phpstan-assert-if-true null $this->last()
 	 */
 	public function isEmpty(): bool
 	{

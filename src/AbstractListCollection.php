@@ -107,6 +107,8 @@ abstract class AbstractListCollection implements ListCollection
 	/**
 	 * @phpstan-assert-if-true T $this->first()
 	 * @phpstan-assert-if-true T $this->last()
+	 * @phpstan-assert-if-false null $this->first()
+	 * @phpstan-assert-if-false null $this->last()
 	 */
 	public function count(): int
 	{
@@ -137,6 +139,8 @@ abstract class AbstractListCollection implements ListCollection
 	/**
 	 * @phpstan-assert-if-false T $this->first()
 	 * @phpstan-assert-if-false T $this->last()
+	 * @phpstan-assert-if-true null $this->first()
+	 * @phpstan-assert-if-true null $this->last()
 	 */
 	public function isEmpty(): bool
 	{
@@ -223,7 +227,7 @@ abstract class AbstractListCollection implements ListCollection
 
 	public function column(callable $callback): array
 	{
-		return array_values($this->data->map($callback)->toArray());
+		return $this->data->map($callback)->toArray();
 	}
 
 	public function merge(Collection ...$collections): static
